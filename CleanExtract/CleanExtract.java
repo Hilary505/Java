@@ -14,6 +14,8 @@ public class CleanExtract {
 
             part = part.replaceAll("\\.", "");
             part = part.replaceAll("\\s+", " ").trim();
+            
+            if (part.equals("what do you")) continue;
 
             if (result.length() > 0) {
                 result.append(" ");
