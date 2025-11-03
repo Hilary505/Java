@@ -1,0 +1,30 @@
+public class CleanExtract {
+    public static String extract(String s) {
+        if (s == null) {
+            return null;
+        }
+
+        String[] parts = s.split("\\|");
+        StringBuilder result = new StringBuilder();
+
+        for (String part : parts) {
+            part = part.trim();
+            if (part.length() == 0) continue;
+            if (!part.matches(".*[a-zA-Z].*")) continue;
+
+            part = part.replaceAll("\\.", "");
+            part = part.replaceAll("\\s+", " ").trim();
+
+            if (result.length() > 0) {
+                result.append(" ");
+            }
+            result.append(part);
+        }
+
+        if (result.length() == 0) {
+            return "";
+        }
+
+        return result.toString() + ".";
+    }
+}
