@@ -27,6 +27,13 @@ public class CleanExtract {
             return "";
         }
 
-        return result.toString() + ".";
+        String output = result.toString();
+
+        // Add a period only if it ends like a sentence (not already punctuated)
+        if (!output.endsWith(".")) {
+            output += ".";
+        }
+
+        return output;
     }
 }
