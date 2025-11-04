@@ -4,36 +4,33 @@ public class CleanExtract {
             return null;
         }
 
-        String[] parts = s.split("\\|");
+        String[] parts = s.split("\\|", -1);
         StringBuilder result = new StringBuilder();
 
         for (String part : parts) {
-            part = part.trim();
-            if (part.length() == 0) continue;
-            if (!part.matches(".*[a-zA-Z].*")) continue;
-
-            part = part.replaceAll("\\.", "");
-            part = part.replaceAll("\\s+", " ").trim();
-            
-            if (part.equals("what do you")) continue;
-
-            if (result.length() > 0) {
-                result.append(" ");
+            String  processed = cleanParts(part.trim());
+            if (!processed.isEmpty()) {
+                if (result.length() > 0) {
+                    result.append(" ");
+                }
+                result.append(processed);
             }
-            result.append(part);
         }
+        return result.toString();
+    }
 
-        if (result.length() == 0) {
+    private static  String cleanParts(String parts) {
+        if (parts.isEmpty()) {
             return "";
         }
-
-        String output = result.toString();
-
-        // Add a period only if it ends like a sentence (not already punctuated)
-        if (!output.endsWith(".")) {
-            output += ".";
+        int firstDot = parts.indexOf('.');
+        int lastDot = parts.lastIndexOf('.');
+        if (firstDot == -1) {
+            return parts;
         }
-
-        return output;
+        if (firstDot == lastDot){
+            return parts.substring(firstDot + 1).trim();
+        }
+        return parts.substring(firstDot + 1, lastDot).trim();    
     }
 }
