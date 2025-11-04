@@ -1,5 +1,8 @@
 public class ComputeArray {
     public static int[] computeArray(int[] array) {
+        if (array == null) {
+            return null; 
+        }
         if (array.length == 0){
            return new int[0];
         }
