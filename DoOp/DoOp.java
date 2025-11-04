@@ -24,6 +24,7 @@ public class DoOp {
                 break;
             case "*":
                 result = a * b;
+                break;
             case "/":
                 if(b == 0){
                     return "Error";
