@@ -1,7 +1,7 @@
 public class DoOp {
     public static String operate(String[] args) {
          if (args.length != 3) {
-            return "Error: invalid number of arguments.";
+            return "Error";
         }
         int a;
         int b;
@@ -24,7 +24,7 @@ public class DoOp {
                 break;
             case "%":
                 if (b == 0){
-                    return "Error modulo by zero";
+                    return "Error";
                 }
                 result =  a %  b;
                 break;
