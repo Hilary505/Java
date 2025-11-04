@@ -1,9 +1,10 @@
 public class Palindrome {
     public static boolean isPalindrome(String s) {
+        String w = s.toLowerCase();
         int left = 0;
-        int right = s.length()-1;
+        int right = w.length()-1;
         while(left < right){
-            if (s.charAt(left) != s.charAt(right)){
+            if (w.charAt(left) != w.charAt(right)){
                 return false;
             }
         left++;
