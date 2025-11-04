@@ -29,7 +29,7 @@ public class DoOp {
                 result =  a %  b;
                 break;
             default:
-                return "it depend on the input.";
+                return "0";
         }
     return String.valueOf(result);
     }
