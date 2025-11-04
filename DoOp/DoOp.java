@@ -38,7 +38,7 @@ public class DoOp {
                 result =  a %  b;
                 break;
             default:
-                return "0";
+                return "Error";
         }
     return String.valueOf(result);
     }
