@@ -22,11 +22,14 @@ public class DoOp {
             case "-":
                 result = a -  b;
                 break;
+            case "*":
+                result = a * b;
             case "/":
                 if(b == 0){
-                    return "Error"
+                    return "Error";
                 }
-                result = a / b
+                result = a / b;
+                break;
             case "%":
                 if (b == 0){
                     return "Error";
