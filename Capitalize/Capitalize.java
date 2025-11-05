@@ -2,19 +2,19 @@ import java.io.*;
 
 public class Capitalize {
     public static void capitalize(String[] args) throws IOException {
-        if (args.length < 2){
-            return;
-        }
-        String inputFile = args[0];
-        String outputFile = args[1];
+        if (args.length < 2) return;
 
-        try(BufferedReader reader = new BufferedReader(new FileReader(inputFile));
-        BufferedWriter writer = new BufferedWriter(new FileWriter(outputFile))){
-        String line;
-        while ((line = reader.readLine()) != null) {
-            writer.write(line.toUpperCase());
-            writer.newLine();
-        }
+        try (Reader reader = new FileReader(args[0]);
+             Writer writer = new FileWriter(args[1])) {
+
+            int c;
+            while ((c = reader.read()) != -1) {
+                if (Character.isLetter(c)) {
+                    writer.write(Character.toUpperCase(c));
+                } else {
+                    writer.write(c);
+                }
+            }
         }
     }
 }
