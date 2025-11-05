@@ -1,11 +1,6 @@
 import java.util.Arrays;
 public class SortArgs {
     public static void sort(String[] args) {
-        if (args.length != 4){
-            System.out.println("error");
-            return;
-        }
-
         int[] ar  = new int[args.length];
             try{
                 for (int i = 0; i < args.length; i++){
