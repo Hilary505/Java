@@ -4,11 +4,10 @@ public class FileSearch {
     public static String searchFile(String fileName) {
         File startDir = new File("documents");
         if(!startDir.exists() || !startDir.isDirectory()) {
-            return "The 'documents' folder does not exist";
+            return null;
         }
-        String foundPath = searchRecursive(startDir, fileName);
 
-        return foundPath != null? foundPath : "File not found";
+         return searchRecursive(startDir, fileName); 
     }
     private static String searchRecursive(File directory, String fileName) {
         File[] files = directory.listFiles();
