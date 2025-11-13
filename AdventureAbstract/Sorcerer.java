@@ -25,10 +25,11 @@ public class Sorcerer extends Character implements Healer{
         target.takeDamage(10); 
     }
 
-    public void takeDamage(int damage) {
-        setCurrentHealth(getCurrentHealth() - damage); 
-    }
-
+   public void takeDamage(int damage) {
+    int newHealth = getCurrentHealth() - damage;
+    if (newHealth < 0) newHealth = 0; // clamp at 0
+    setCurrentHealth(newHealth);
+}
     @Override
     public String toString() {
         if (getCurrentHealth() == 0) {
