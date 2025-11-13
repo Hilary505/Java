@@ -2,7 +2,7 @@ public class Monster extends Character {
 
     // Constructor with same parameters as Character
     public Monster(String name, int maxHealth, Weapon weapon) {
-        super(name, maxHealth, maxHealth, weapon);
+        super(name, maxHealth, weapon);
     }
     
     public void attack(Character target) {
@@ -21,11 +21,15 @@ public class Monster extends Character {
 
     // Override toString to show monster-specific format
     @Override
-    public String toString() {
-        if (getCurrentHealth() <= 0) {
-            return getName() + " is a monster and is dead. He has the weapon " + getWeapon().toString() + ".";
-        } else {
-           return getName() + " is a monster with " + getCurrentHealth() + " HP. He has the weapon " + getWeapon().toString() + ".";
+
+public String toString() {
+    if (getCurrentHealth() <= 0) {
+        return getName() + " is a monster and is dead. He has the weapon " + getWeapon().getName() +
+               " deals " + getWeapon().getDamage() + " damages.";
+    } else {
+        return getName() + " is a monster with " + getCurrentHealth() + " HP. He has the weapon " +
+               getWeapon().getName() + " deals " + getWeapon().getDamage() + " damages.";
     }
 }
+
 }

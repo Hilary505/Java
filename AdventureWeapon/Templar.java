@@ -3,7 +3,7 @@ public class Templar extends Character implements Healer,Tank {
     private final int shield;
 
     public Templar(String name, int maxHealth, int healCapacity, int shield, Weapon weapon){
-        super(name, maxHealth,maxHealth, weapon);
+        super(name, maxHealth,weapon);
         this.healCapacity = healCapacity;
         this.shield = shield;
     }
@@ -42,11 +42,10 @@ public class Templar extends Character implements Healer,Tank {
     }
 
     @Override
- public String toString() {
-        if (getCurrentHealth() == 0) {
-            return getName() + " has been beaten, even with its " + shield + " shield. So bad, it could heal " + healCapacity + " HP. He has the weapon " + getWeapon().toString() + ".";
-        } else {
-            return getName() + " is a strong Templar with " + getCurrentHealth() + " HP. It can heal " + healCapacity + " HP and has a shield of " + shield + ". He has the weapon " + getWeapon().toString() + ".";
-        }
-    }
+public String toString() {
+    return getName() + " is a strong Templar with " + getCurrentHealth() + " HP. He can heal " +
+           getHealCapacity() + " HP and has a shield of " + getShield() + ". He has the weapon " +
+           getWeapon().getName() + " deals " + getWeapon().getDamage() + " damages.";
+}
+
 }

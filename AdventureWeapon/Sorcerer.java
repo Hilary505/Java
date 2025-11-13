@@ -2,7 +2,7 @@ public class Sorcerer extends Character implements Healer{
     private final int healCapacity;
 
     public  Sorcerer(String name, int maxHealth, int healCapacity, Weapon weapon){
-        super(name, maxHealth,maxHealth, weapon);
+        super(name, maxHealth, weapon);
         this.healCapacity = healCapacity;
     }
 
@@ -34,11 +34,8 @@ public class Sorcerer extends Character implements Healer{
 
     @Override
      public String toString() {
-        String base = getName() + " is a wise sorcerer with " + getCurrentHealth() +
-                      " HP. It can heal " + healCapacity + " HP.";
-        if (getWeapon() != null) {
-            base += " He has the weapon " + getWeapon().toString() + ".";
-        }
-        return base;
-    }
+    return getName() + " is a sorcerer with " + getCurrentHealth() + " HP. He can heal " +
+           getHealCapacity() + " HP. He has the weapon " + getWeapon().getName() +
+           " deals " + getWeapon().getDamage() + " damages.";
+}
 }

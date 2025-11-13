@@ -29,17 +29,17 @@ public abstract class Character {
         return weapon;
     }
 
-    public Character(String name, int currentHealth, int maxHealth, Weapon weapon){
+    public Character(String name, int maxHealth, Weapon weapon){
         this.name = name;
         this.maxHealth = maxHealth;
-        this.currentHealth = Math.min(currentHealth, maxHealth);
+        this.currentHealth = maxHealth;
         this.weapon = weapon;
         allCharacters.add(this); 
     }
 
 
     public Character(String name, int maxHealth){
-        this(name, maxHealth, maxHealth, null);
+        this(name, maxHealth, null);
     }
 
     
