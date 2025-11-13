@@ -8,10 +8,15 @@ public class Monster extends Character {
     public void attack(Character target) {
         target.takeDamage(7);
     }
+   @Override
     public void takeDamage(int damage) {
-        int actualDamage = (int)(damage * 0.8); // 80% of damage
-        setCurrentHealth(getCurrentHealth() - actualDamage);
+    int actualDamage = (int)(damage * 0.8);
+    if (actualDamage > getCurrentHealth()) {
+        actualDamage = getCurrentHealth();
     }
+    setCurrentHealth(getCurrentHealth() - actualDamage);
+    }
+
     // Override toString to show monster-specific format
     @Override
     public String toString() {
