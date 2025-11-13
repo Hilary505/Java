@@ -32,7 +32,7 @@ public class Templar extends Character implements Healer,Tank {
        if (getCurrentHealth() == 0) {
         return getName() + " has been beaten, even with its " + shield + " shield. So bad, it could heal " + healCapacity + " HP.";
        } else {
-        return getName() + " is a strong Templer with " + getCurrentHealth() + " HP. It can heal " + healCapacity + " HP and has a shield of " + shield + ".";
+        return getName() + " is a strong Templar with " + getCurrentHealth() + " HP. It can heal " + healCapacity + " HP and has a shield of " + shield + ".";
        }
     }
 }
