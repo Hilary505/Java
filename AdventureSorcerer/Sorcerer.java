@@ -23,9 +23,9 @@ public class Sorcerer extends Character implements Healer{
     @Override
     public String toString() {
         if (getCurrentHealth() == 0) {
-            return getName() + " is a dead sorcerer. So bad, it could heal " + healCapacity + " Hp."; 
+            return getName() + " is a dead sorcerer. So bad, it could heal " + healCapacity + " Hp"; 
         } else {
-            return getName() + " is a sorcerer with " + getCurrentHealth() + " HP. It can heal " + healCapacity + " HP.";
+            return getName() + " is a sorcerer with " + getCurrentHealth() + " HP. It can heal " + healCapacity + " HP";
         }
     }
 }
