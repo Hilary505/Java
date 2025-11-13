@@ -8,7 +8,7 @@ public class Monster extends Character{
         if (getCurrentHealth() > 0) {
             return getName() + " is a monster with " + getCurrentHealth() + " HP.";
         } else {
-            return getName() + " is amonster and is dead.";
+            return getName() + " is a monster and is dead.";
         }
     }
 }
