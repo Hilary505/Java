@@ -28,10 +28,17 @@ public class Templar extends Character implements Healer,Tank {
     }
       
     public void takeDamage(int damage) {
-        int reducedDamage = damage - shield;
-        if (reducedDamage < 0) reducedDamage = 0; 
-        setCurrentHealth(getCurrentHealth() - reducedDamage);
+    int effectiveDamage = damage;
+
+    // If the damage is smaller than currentHealth, shield applies
+    if (damage < getCurrentHealth()) {
+        effectiveDamage = Math.max(damage - shield, 0);
     }
+
+    int newHealth = getCurrentHealth() - effectiveDamage;
+    if (newHealth < 0) newHealth = 0;
+    setCurrentHealth(newHealth);
+}
 
     @Override
     public int getShield() {
