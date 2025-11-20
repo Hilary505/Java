@@ -8,6 +8,9 @@ import java.util.Locale;
 public class ParseDate {
 
     public static LocalDateTime parseIsoFormat(String stringDate) {
+         if (stringDate == null || stringDate.isEmpty()) {
+        return null;
+    }
         return LocalDateTime.parse(stringDate);
     }
 
