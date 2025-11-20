@@ -28,16 +28,26 @@ public class ParseDate {
     int minute = Integer.parseInt(parts[1]);
     int second = Integer.parseInt(parts[2]);
 
-    String lower = stringDate.toLowerCase();
-    boolean isPM = lower.contains("pm") || lower.contains("soir");
+   // ... (getting hour, minute, second) ...
 
+String lower = stringDate.toLowerCase();
+boolean isPM = lower.contains("pm") || lower.contains("soir") || lower.contains("evening");
+boolean isAM = lower.contains("am") || lower.contains("morning"); 
+// Note: You must handle AM explicitly too if the input is "12 hours in the morning"
 
-      if (isPM && hour < 12) {
-        hour += 12;
-    }
+// --- Conversion Logic ---
 
+if (isPM && hour < 12) {
+    // e.g., 6 PM -> 18
+    hour += 12; 
+} else if (isAM && hour == 12) {
+    // e.g., 12 AM (midnight) -> 0
+    hour = 0;
+} 
+// If it's 12 PM, hour remains 12.
+// If it's AM and hour is 1-11, hour remains 1-11.
 
-    return LocalTime.of(hour, minute, second);
+return LocalTime.of(hour, minute, second);
 }
 
 }
