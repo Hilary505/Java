@@ -11,14 +11,37 @@ public class ParseDate {
         return LocalDateTime.parse(stringDate);
     }
 
-    public static LocalDate parseFullTextFormat(String stringDate) {
-        if (stringDate == null || stringDate.isEmpty()) {
+   public static LocalDate parseFullTextFormat(String stringDate) {
+    if (stringDate == null || stringDate.isEmpty()) {
         return null;
     }
+
+    // Define the pattern, which is the same for both languages
+    String pattern = "EEEE d MMMM yyyy";
     
-    DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEEE d MMMM yyyy") .withLocale(Locale.FRENCH);
-        return LocalDate.parse(stringDate, formatter); 
+    // 1. Try parsing with the FRENCH locale
+    try {
+        DateTimeFormatter frenchFormatter = DateTimeFormatter.ofPattern(pattern)
+                                                             .withLocale(Locale.FRENCH);
+        return LocalDate.parse(stringDate, frenchFormatter);
+        
+    } catch (java.time.format.DateTimeParseException e) {
+        // If French parsing fails, try the next locale
     }
+
+    // 2. Try parsing with the ENGLISH locale
+    try {
+        DateTimeFormatter englishFormatter = DateTimeFormatter.ofPattern(pattern)
+                                                              .withLocale(Locale.ENGLISH);
+        return LocalDate.parse(stringDate, englishFormatter);
+        
+    } catch (java.time.format.DateTimeParseException e) {
+        // 3. If both fail, throw an exception or return null. 
+        // Throwing the last exception is usually best practice for debugging.
+        // For this scenario, let's just re-throw to clearly indicate the parse failed.
+        throw e; 
+    }
+}
 
    public static LocalTime parseTimeFormat(String stringDate) {
     if (stringDate == null || stringDate.isEmpty()){
@@ -31,14 +54,9 @@ public class ParseDate {
     int minute = Integer.parseInt(parts[1]);
     int second = Integer.parseInt(parts[2]);
 
-   // ... (getting hour, minute, second) ...
-
-String lower = stringDate.toLowerCase();
-boolean isPM = lower.contains("pm") || lower.contains("soir") || lower.contains("evening");
-boolean isAM = lower.contains("am") || lower.contains("morning"); 
-// Note: You must handle AM explicitly too if the input is "12 hours in the morning"
-
-// --- Conversion Logic ---
+   String lower = stringDate.toLowerCase();
+   boolean isPM = lower.contains("pm") || lower.contains("soir") || lower.contains("evening");
+   boolean isAM = lower.contains("am") || lower.contains("morning"); 
 
 if (isPM && hour < 12) {
     // e.g., 6 PM -> 18
@@ -47,8 +65,6 @@ if (isPM && hour < 12) {
     // e.g., 12 AM (midnight) -> 0
     hour = 0;
 } 
-// If it's 12 PM, hour remains 12.
-// If it's AM and hour is 1-11, hour remains 1-11.
 
 return LocalTime.of(hour, minute, second);
 }
