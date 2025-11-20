@@ -12,6 +12,9 @@ public class ParseDate {
     }
 
     public static LocalDate parseFullTextFormat(String stringDate) {
+        if (stringDate == null || stringDate.isEmpty()) {
+        return null;
+    }
     
     DateTimeFormatter formatter = DateTimeFormatter.ofPattern("EEEE d MMMM yyyy") .withLocale(Locale.FRENCH);
         return LocalDate.parse(stringDate, formatter); 
