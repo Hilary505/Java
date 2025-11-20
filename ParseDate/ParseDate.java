@@ -28,10 +28,14 @@ public class ParseDate {
     int minute = Integer.parseInt(parts[1]);
     int second = Integer.parseInt(parts[2]);
 
-    // If "soir" is in the string → convert to PM
-    if (stringDate.contains("soir") && hour < 12) {
+    String lower = stringDate.toLowerCase();
+    boolean isPM = lower.contains("pm") || lower.contains("soir");
+
+
+      if (isPM && hour < 12) {
         hour += 12;
     }
+
 
     return LocalTime.of(hour, minute, second);
 }
