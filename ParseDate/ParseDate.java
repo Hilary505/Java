@@ -18,6 +18,9 @@ public class ParseDate {
     }
 
    public static LocalTime parseTimeFormat(String stringDate) {
+    if (stringDate == null || stringDate.isEmpty()){
+        return null;
+    }
     String digits = stringDate.replaceAll("\\D+", " ").trim();
     String[] parts = digits.split(" ");
 
