@@ -9,14 +9,14 @@ public class FormatDate {
         if(dateTime == null){
             return null;
         }
-    String datePart = dateTime.format(DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.FRENCH));
+    String datePart = dateTime.format(DateTimeFormatter.ofPattern("d MMM yyyy", Locale.FRENCH));
     int hour = dateTime.getHour();
     int minute = dateTime.getMinute();
     int second = dateTime.getSecond();
 
     return "Le " + datePart.replace(" "," ").replace(" "," ").replaceFirst(" "," ")
             .replace(" " + dateTime.getYear(), " de l'an " + dateTime.getYear()) +
-            " a " + hour + "h" + minute + "m et " + second + "s";
+            " à " + hour + "h" + minute + "m et " + second + "s";
 
     }
 
