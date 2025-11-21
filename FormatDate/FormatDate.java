@@ -31,6 +31,15 @@ public class FormatDate {
         if (time == null){
             return null;
         }
-        return time.format(DateTimeFormatter.ofPattern("HH:mm:ss.n"));
+       int hour = time.getHour();
+       int minute = time.getMinute();
+       int second = time.getSecond();
+       int nano = time.getNano();
+       String base = String.format("%02d:%02d:%02d.%09d", hour, minute, second, nano);
+       if(nano == 0){
+        return base;
+       }
+    
+       return base;
     }
 }
