@@ -35,11 +35,13 @@ public class FormatDate {
        int minute = time.getMinute();
        int second = time.getSecond();
        int nano = time.getNano();
-       String base = String.format("%02d:%02d:%02d.%09d", hour, minute, second, nano);
-       if(nano == 0){
+       String base = String.format("%02d:%02d:%02d", hour, minute, second, nano);
+        // Include nanoseconds only if non-zero
+    if (nano == 0) {
         return base;
-       }
-    
-       return base;
+    } else {
+        // Always 9 digits for nanoseconds
+        return base + "." + String.format("%09d", nano);
+    }
     }
 }
