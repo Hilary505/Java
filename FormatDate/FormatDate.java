@@ -24,7 +24,7 @@ public class FormatDate {
         if (date == null) {
             return null;
         }
-        return date.format(DateTimeFormatter.ofPattern("MMMM d yyyy", Locale.ITALIAN));
+        return date.format(DateTimeFormatter.ofPattern("MMMM d yy", Locale.ITALIAN));
     }
 
     public static String formatIso(LocalTime time) {
